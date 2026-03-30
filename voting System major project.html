@@ -1,0 +1,386 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Online E-voting System</title>
+    <style>
+        
+        #content-container {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="C:\Users\91914\Pictures\web projects\all css file\voting System major project.css">
+</head>
+<body>
+    <div class="lists">
+            <label for="country">Select State:</label>
+    <select id="country" name="country">
+        <option value="">Select state</option>
+        <option value="bihar">Bihar</option>
+        <option value="utter pradesh">Utter pradesh</option>
+        </select>
+
+    <br><br>
+
+    <label for="state">Select District:</label>
+    <select id="state" name="state">
+        <option value="">Select district</option>
+        </select>
+
+    <br><br>
+
+    <label for="district">Select Assembly:</label>
+    <select id="district" name="district">
+        <option value="">Select Assembly</option>
+        </select>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const countrySelect = document.getElementById('country');
+            const stateSelect = document.getElementById('state');
+            const districtSelect = document.getElementById('district');
+
+            // tha data of states, disrteict, and assembly.
+            const locationData = {
+                'bihar': {
+                    '1. Araria': ['46. Narpatganj', '47. Raniganj(SC)', '48. Forbesganj',],
+                    '2. Arwal': ['214. Arwal', '215. Kurtha', '', ''],
+                    '3. Aurangabad': ['219. Goh', '220. Obra', '221. Nabinagar', '222. Kutumba (SC)', '223.Aurangabad', '224. Rafiganj'],
+                    '4. Banka': ['159. Amarpur', '160. Dhauraiya (SC)', '161. Banka', '162. katoria (ST)', '163. Belhar'],
+                    '5. Begusarai': ['141. Cheria Bariarpur', '142. Bachhwara', '143. Teghra', ''],
+                    '6. Bhagalpur': ['152. Bihpur', '153. Gopalpur', '154. Pirpainti (SC)', '155. Kahalgaon', '156. Bhagalpur', '157. Sultanganj', '158. Nathnagar'],
+                    '7. Bhojpur': ['192. Sandesh', '193. Barhara', '194. Arrah', '195. Agiaon (SC)', '196. Tarari', '197. Jagdishpur', '198. Shahpur'],
+                    '8. Buxar': ['199. Brahampur', '200. Buxar', '201. Dumrao', '202. Rajpur (SC)'],
+                    '9. Darbhanga': ['78. Kusheshwar Asthan (SC)', '79. Gaura Bauram', '80. Benipur', '81. Alinagar', '82. Darbhanga Rural', '83. Darbhanga', '84. Hayaghat', '85. Bahadurpur', '86. Keoti', '87. Jale'],
+                    '10. East Champaran': ['10. Raxaul', '11. Sugauli', '12. Narkatia', '13. Harsidhi (SC)', '14. Govindganj', ''],
+                    '11. Gaya': ['225. Gurua', '226. Sherghati', '227. Imamganj (SC)', '228. Barachatti', '229. Bodhgaya', '230. Gaya Town', '231. Tkari', '232. Belaganj', '233. Atri', '234. Wazirganj'],
+                    '12. Gopalganj': ['99. Baikunthpur', '100. Barauli', '101.Gopalganj', '102. Kuchaikote', '103. Bhorey(SC)', '104. Hathua'],
+                    '13. Jamui': ['240. Sikandara (SC)', '241. Jamui', '242. Jhajha', '243. Chakai'],
+                    '14. Jehanabad': ['216. Jehanabad', '217. Ghosi', '218. Makhdumpur (SC)', ''],
+                    '15. Kaimur (also known as Bhabua)': ['203. Ramgarh', '204. Mohania(SC)', '205. Bhabua', '206. Chainpur'],
+                    '16. Katihar': ['63. Katihar', '64. Kadwa', '65. Balrampur', '66. Pranpur', '67. Manihari (ST)', '68. Barari', '69. Korha (SC)'],
+                    '17. Khagaria': ['148. Alauli (SC)', '149. Khagaria', '150. Beldaur', '151. Parbatta'],
+                    '18. Kishanganj': ['52. Bahadurganj', '53. Thakurganj', '54. Kishanganj', '55. Kochadhaman'],
+                    '19. Lakhisarai': ['167. Suryagarha', '168. Lakhisarai', '', ''],
+                    '20. Madhepura': ['70. Alamnagar', '71. Bihariganj', '72. Singheswar (SC)', '73. Madhepura'],
+                    '21. Madhubani': ['31. Harlakhi', '32. Benipatti', '33. Khajauli', '34. Babubarahi', '35. Bisfi', '36. Madhubani', '37. Rajnagar (SC)', '38. Jhanjharpur', '39. Phulparas', '40. Laukaha'],
+                    '22. Munger (also known as Monghyr)': ['164. Tarapur', '165. Munger', '166. Jamalpur', ''],
+                    '23. Muzaffarpur': ['88. Gaighat', '89. Aurai', '90. Minapur', '91. Bochaha (SC)', '92. sakra', '93. kurahni', '94. Muzaffarpur', '95. Kanti', '96. Baruraj'],
+                    '24. Nalanda': ['171. Asthawan', '172. Biharsharif', '173. Rajgir (SC)', '174. Islampur', '175. Hilsa', '176. Nalanda', '177. Harnaut'],
+                    '25. Nawada': ['235. Rajauli (SC)', '236. Hisua', '237. Nawada', '238. Govindpur', '239. Warsaliganj'],
+                    '26. Patna': ['178. Mokama', '179. Barh', '180. Bakhtiyarpur', '181. Digha', '182. Bankipur', '183. Kumhrar', '184. Patna Sahib', '185. Fatuha', '186. Danapur', '187. Maner', '188 Phulwari (SC)', '189. Masaurhi (SC)', '190. Paliganj', '191. Bikram'],
+                    '27. Purnia (also known as Purnea)': ['56. Amaur', '57. Baisi', '58. Kasba', '59. Banmankhi (SC)', '60. Rupauli', '61. Dhamdaha', '62. Purnia'],
+                    '28. Rohtas (headquarters Sasaram)': ['209. Chenri (SC)', '208. Sasaram', '209. Kargahar', '210. Dinara', '211. Nokha', '212. Dehri', '213. Karakat'],
+                    '29. Saharsa': ['74. Sonbarsha (SC)', '75. Saharsa', '76. Simri Bakhtiyarpur', '77. Mahishi'],
+                    '30. Samastipur': ['131. Kalyanpur (SC)', '132. Warisnagar', '133. Samastipur', '134. Ujiarpur', '135. Morwa', '136. Sarairanjan', '137. Mohiuddinnagar', '138. Bibhutipur', '139. Rosera (SC)', '140. Hasanpur'],
+                    '31. Saran (headquarters Chhapra)': ['113. Ekma', '114. Manjhi', '115. Baniapur', '116. Taraiya', '117. Marhaura', '118. Chapra', '119. Garkha (SC)', '120. Anmour', '121. Parsa', '122. Sonepur'],
+                    '32. Sheikhpura': ['169. Sheikhpura', '170. Barbigha', '', ''],
+                    '33. Sheohar': ['22. Sheohar', '', '', ''],
+                    '34. Sitamarhi': ['23. Riga', '24. Bathnaha (SC)', '25. Parihar', '26. Sursand', '27. Bajpatti', '28. Sitamarhi', '29. Runnisaidpur', '30. Belsand'],
+                    '35. Siwan': ['105. Siwan', '106. Ziradei', '107. Darauli (SC)', '108. Raghunathpur', '109. Daraundha', '110. Barharia', '111. Goriakothi', '112. Maharajganj'],
+                    '36. Supaul': ['41. Nirmali', '42. Pipra', '43. Supaul', '44. Triveniganj (SC)', '45. Chhatarpur'],
+                    '37. Vaishali (headquarters Hajipur)': ['123. Hajipur', '124. Lalganj', '125. Vaishali', '126. Mahua', '127. Raja Pakar (SC)', '128. Raghopur', '129. Mahnar', '130. Patepur (SC)'],
+                    '38. West Champaran (headquarters Bettiah)': ['1. Valmiki Nagar', '2. Ramnagar (SC)', '3. Narkatiaganj', '4. Bagaha', '5. Lauriya', '6. Nautan', '7. Chanpatia', '8. Bettiah', '9. Sikta'],
+                    // add more districts
+                },
+                'uttar pradesh': {
+                    'gorakhpur': ['', '', ''],
+                    'ilahabaad': ['', '', '']
+                     // add more districts
+                }
+                // Add More
+            };
+
+            // jab states change ho tab districts update ho
+            countrySelect.addEventListener('change', function() {
+                const selectedCountry = this.value;
+                stateSelect.innerHTML = '<option value="">select district</option>';//previous option clear
+                districtSelect.innerHTML = '<option value="">select assembly</option>';//previous option clear
+
+                if (selectedCountry && locationData[selectedCountry]) {
+                    for (const state in locationData[selectedCountry]) {
+                        const option = document.createElement('option');
+                        option.value = state;
+                        option.textContent = state;
+                        stateSelect.appendChild(option);
+                    }
+                }
+            });
+
+            // jab district change hota hai to assemly update kare
+            stateSelect.addEventListener('change', function() {
+                const selectedCountry = countrySelect.value;
+                const selectedState = this.value;
+                districtSelect.innerHTML = '<option value="">select assembly</option>'; //clrar previous op
+
+                if (selectedCountry && selectedState && locationData[selectedCountry][selectedState]) {
+                    locationData[selectedCountry][selectedState].forEach(district => {
+                        const option = document.createElement('option');
+                        option.value = district;
+                        option.textContent = district;
+                        districtSelect.appendChild(option);
+                    });
+                }
+            });
+            // add on more section like city with the help of eventListener.
+            // और locationData संरचना को details कर सकते हैं।
+        });
+    </script>
+                <div class="logo">
+            <img src="C:\Users\91914\Pictures\web projects\logo.svg" >
+        </div>
+
+    </div>
+
+
+
+
+    <div class="before" id="aadhar-container">
+        <h1>अपना आधार नंबर दर्ज करें</h1>
+        <input type="text" id="aadharNumber" placeholder="XXXXXXXXXXXX" maxlength="12">
+        <button onclick="verifyAadhar()">आगे बढ़ें</button>
+        <p id="verification-message">hello</p>
+    </div>
+
+    <div class="before" id="welcome-message-container" style="display:none;">
+        <h2>आपका स्वागत है! <br><br>
+         PLEASE WAIT TO CAST YOUR VOTE... <br><br>
+        कृपया अपना वोट चुनने के लिए प्रतीक्षा करें...</h2>
+     </div>
+
+    <div id="content-container">
+        <h1></h1>
+        <p></p>
+
+    <section class="main">
+        <div class="wrap">
+            <div class="item">
+                <img src="https://swarajya.gumlet.io/swarajya/2018-07/11b9bc09-56d5-4f43-b657-27cfa0146b2e/d41da8ff_76f3_48d1_b94c_854cb7dcd478.png?w=610&q=50&compress=true&format=auto" alt="">
+
+            </div>
+           <button id="nextButton1" class="next-page-button">Vote Now...</button>
+            
+            </div>
+
+                 
+
+    <div class="wrap">
+            <div class="item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSldM2cPELOCxDs6LfGu45lp340eSOL6KX6eA&s" alt="">
+
+                
+            </div>
+            <button id="nextButton2" class="next-page-button" >Vote Now...</button>
+        </div>
+         
+
+    <div class="wrap">
+            <div class="item">
+                <img src="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2021/10/ljp1-1633169117.jpg" alt="">
+
+            </div>
+            <button id="nextButton3" class="next-page-button">Vote Now...</button>
+        </div>
+         
+
+    <div class="wrap">
+            <div class="item">
+                <img src="https://static.india.com/wp-content/uploads/2015/02/party-symbol.jpg" alt="">
+ 
+            </div>
+            <button id="nextButton4" class="next-page-button">Vote Now...</button>
+        </div>
+        
+
+    <div class="wrap">
+            <div class="item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKPoCSAbGmY8PJsbVBcYjhxSHuU0pOocu6WA&s" alt="">
+
+            </div>
+            <button id="nextButton5" class="next-page-button">Vote Now...</button>
+        </div>
+         
+
+    <div class="wrap">
+            <div class="item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkugYa9obCPGxs00bN9zAGLq99OL9eBR8crA&s" alt="">
+
+            </div>
+            <button id="nextButton6" class="next-page-button">Vote Now...</button>
+        </div>
+             
+    <div class="wrap">
+            <div class="item">
+                <img src="https://votersverdict.com/party_img/1778747_vikassheel_insaan_party_logo.webp">
+
+            </div>
+            <button id="nextButton7" class="next-page-button">Vote Now...</button>
+        </div>
+
+        <div class="wrap">
+            <div class="item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdRc2K-PN4-lUjPIsK0PywQMH_OXeb2XfYng&s" alt="">
+
+            </div>
+            <button id="nextButton8" class="next-page-button">Vote Now...</button>
+        </div>
+
+
+        <div class="wrap">
+            <div class="item">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/50/Flag_of_the_RLSP.png" alt="">
+
+            </div>
+            <button id="nextButton9" class="next-page-button">Vote Now...</button>
+        </div>
+
+        <div class="wrap">
+            <div class="item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/CPI_Election_Symbol.png" alt="">
+
+            </div>
+            <button id="nextButton10" class="next-page-button">Vote Now...</button>
+        </div>
+
+         
+
+    </section>
+
+
+
+    </div>
+
+    <script>
+        const aadharContainer = document.getElementById('aadhar-container');
+        const contentContainer = document.getElementById('content-container');
+        const aadharInput = document.getElementById('aadharNumber');
+        const verificationMessage = document.getElementById('verification-message');
+        const welcomeMessageContainer = document.getElementById('welcome-message-container');
+
+        function verifyAadhar() {
+            const aadharNumber = aadharInput.value;
+            // in this area you add the logic to verification of voter and candidate. server script lang.
+            if (aadharNumber.length === 12 && /^\d+$/.test(aadharNumber)) {
+                // impotant to verification could not verify the client side 
+                // this verification data send your sarver and database
+                // and verify the official goverment apis and to identity checking.
+
+                // seeing only for client side this.
+
+                aadharContainer.style.display = 'none';
+                welcomeMessageContainer.style.display = 'block'; // वेलकम मैसेज दिखाएं
+                // कुछ सेकंड के बाद वोटिंग सेक्शन दिखाएं
+             setTimeout(() => {
+            welcomeMessageContainer.style.display = 'none';
+            contentContainer.style.display = 'block';
+            }, 3000); // 3 सेकंड के लिए वेलकम मैसेज दिखाएं
+
+
+            } else {
+                verificationMessage.textContent = 'कृपया एक मान्य 12 अंकों का आधार नंबर दर्ज करें।';
+                verificationMessage.style.color = 'red';
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton1');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page1 client side store data.html';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton2');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page2 client side store data.html';
+            });
+        });
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton3');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page3 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton4');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page4 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton5');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page5 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton6');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page6 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton7');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page7 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton8');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page8 client side store data.html';
+            });
+        });
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton9');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page9 client side store data.html';
+            });
+        });
+
+
+         document.addEventListener('DOMContentLoaded', function() {
+            const nextButton = document.getElementById('nextButton10');
+
+            nextButton.addEventListener('click', function() {
+                  //yahapar apna logic daal sakte hai jaise data bhejna etc.
+                  window.location.href = 'page10 client side store data.html';
+            });
+        });
+ 
+ 
+</script>
+
+</body>
+</html>
